@@ -11,12 +11,12 @@ export default function EventHero({ event, onNavigate }) {
           <div className="lg:col-span-8 space-y-5">
             {/* Top Live Badge */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8472B]/10 border border-[#E8472B]/30 text-xs font-mono font-semibold text-[#E8472B]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8472B]/10 border border-[#E8472B]/30 text-xs font-semibold text-[#E8472B]">
                 <span className="w-2 h-2 rounded-full bg-[#E8472B] animate-ping"></span>
-                ACTIVE FLASH SALE · EVENT #{event.id}
+                Tickets Selling Fast
               </span>
-              <span className="text-xs font-mono text-[#706A61] bg-[#EAE3D6] px-2.5 py-1 rounded border border-[#D8CEBF]">
-                5,040 RESERVED SEATS
+              <span className="text-xs text-[#4A453D] bg-[#EAE3D6] px-2.5 py-1 rounded-full border border-[#D8CEBF] font-medium">
+                Starting at ₹35
               </span>
             </div>
 
@@ -59,19 +59,19 @@ export default function EventHero({ event, onNavigate }) {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3">
               <button
-                onClick={() => onNavigate('queue')}
-                className="px-6 py-3.5 bg-[#E8472B] hover:bg-[#C23A20] text-white font-sans font-semibold rounded shadow-md flex items-center gap-2 group transition-all text-sm tracking-wide"
+                onClick={() => onNavigate('seats')}
+                className="px-7 py-3.5 bg-[#E8472B] hover:bg-[#C23A20] text-white font-sans font-semibold rounded-lg shadow-md flex items-center gap-2 group transition-all text-sm tracking-wide"
               >
-                <span>Enter Virtual Waiting Room</span>
+                <span>Book Tickets Now</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
               <button
-                onClick={() => onNavigate('seats')}
-                className="px-6 py-3.5 bg-[#EAE3D6] hover:bg-[#D8CEBF] text-[#15130F] font-sans font-semibold rounded border border-[#C5BCAD] flex items-center gap-2 text-sm transition-all"
+                onClick={() => onNavigate('queue')}
+                className="px-6 py-3.5 bg-[#EAE3D6] hover:bg-[#D8CEBF] text-[#15130F] font-sans font-semibold rounded-lg border border-[#C5BCAD] flex items-center gap-2 text-sm transition-all"
               >
-                <span>View Live 5,040 Seat Map</span>
+                <span>Join Waiting Room</span>
               </button>
             </div>
           </div>

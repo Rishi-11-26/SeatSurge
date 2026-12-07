@@ -24,15 +24,15 @@ export default function EventDiscovery({ onSelectEvent, onNavigate }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D8CEBF] pb-6">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#E8472B] font-semibold">
-                EVENT DISCOVERY & SHOWCASE CATALOGUE
+              <span className="text-xs uppercase tracking-widest text-[#E8472B] font-semibold">
+                Trending Shows
               </span>
             </div>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#15130F] mt-1">
               Upcoming Stadium & Arena Shows
             </h2>
             <p className="text-sm text-[#4A453D] mt-1">
-              Explore headline live concerts, sports tournaments, and orchestral symphony performances.
+              Discover live concerts, championship sports, and orchestra nights.
             </p>
           </div>
 
