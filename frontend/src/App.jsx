@@ -19,7 +19,12 @@ export default function App() {
   });
 
   const [selectedEventId, setSelectedEventId] = useState(() => {
-    const saved = Number(localStorage.getItem('seatsurge_selected_event_id'));
+    const initialRoute = parseHash(window.location.hash);
+    if (initialRoute === 'landing') {
+      sessionStorage.removeItem('seatsurge_selected_event_id');
+      return 1;
+    }
+    const saved = Number(sessionStorage.getItem('seatsurge_selected_event_id'));
     return saved >= 1 && saved <= 4 ? saved : 1;
   });
 
@@ -35,6 +40,10 @@ export default function App() {
 
   // Programmatic navigation — updates browser URL hash
   const navigateTo = (route) => {
+    if (route === 'landing') {
+      setSelectedEventId(1);
+      sessionStorage.removeItem('seatsurge_selected_event_id');
+    }
     const targetHash = route === 'landing' ? '#/' : `#/${route}`;
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
@@ -47,7 +56,7 @@ export default function App() {
   const handleSelectEvent = (eventId) => {
     const id = Number(eventId) || 1;
     setSelectedEventId(id);
-    localStorage.setItem('seatsurge_selected_event_id', String(id));
+    sessionStorage.setItem('seatsurge_selected_event_id', String(id));
   };
 
   return (
