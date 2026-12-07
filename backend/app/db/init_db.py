@@ -10,7 +10,7 @@ from app.models.event import Event
 from app.models.seat import Seat, SeatTier
 
 DEFAULT_EVENT_ID = 1
-DEFAULT_EVENT_NAME = "YUKTIK 2026 Grand Concert"
+DEFAULT_EVENT_NAME = "Coldplay: Music of the Spheres — World Tour Finale"
 ADVISORY_LOCK_ID = 987654321
 
 # Expected tier counts for YUKTIK 2026
@@ -171,8 +171,8 @@ async def init_db(engine: AsyncEngine) -> None:
                     new_event = Event(
                         id=DEFAULT_EVENT_ID,
                         name=DEFAULT_EVENT_NAME,
-                        description="YUKTIK 2026 flagship tech & music festival live concert.",
-                        venue_name="YUKTIK Grand Auditorium",
+                        description="Coldplay world tour live concert.",
+                        venue_name="Surge Arena, Motera",
                         total_seats=EXPECTED_TOTAL_SEATS,
                         start_time=datetime.now(timezone.utc) + timedelta(days=7),
                         is_active=True,
@@ -180,6 +180,12 @@ async def init_db(engine: AsyncEngine) -> None:
                     session.add(new_event)
                     await session.commit()
                     logger.info("Created default event with ID 1")
+                elif "YUKTIK" in (event.name or "") or "YUKTIK" in (event.venue_name or ""):
+                    event.name = DEFAULT_EVENT_NAME
+                    event.description = "Coldplay world tour live concert."
+                    event.venue_name = "Surge Arena, Motera"
+                    await session.commit()
+                    logger.info("Updated default event ID 1 metadata")
 
                 # 2. Inspect existing seats to support partial-seed recovery
                 existing_stmt = select(Seat.id, Seat.row, Seat.number).where(Seat.event_id == DEFAULT_EVENT_ID)

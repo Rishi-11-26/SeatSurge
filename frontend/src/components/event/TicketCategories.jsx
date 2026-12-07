@@ -10,18 +10,18 @@ export default function TicketCategories({ tiers, onNavigate }) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#E8472B] font-semibold">
-              AUTHORITATIVE CONTRACT TIERS
+              SEATING CATEGORIES
             </span>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#15130F] mt-1">
               Ticket Categories & Section Pricing
             </h2>
             <p className="text-sm text-[#4A453D] mt-1 max-w-xl">
-              All 3 tiers match backend PostgreSQL schema and seed allocations (VIP, PREMIUM, STANDARD) totaling exactly 5,040 seats.
+              Choose from 3 seating sections (VIP, Premium, and Standard) with 5,040 reserved seats.
             </p>
           </div>
           <div className="bg-[#F4EFE6] px-3.5 py-2 rounded border border-[#D8CEBF] text-xs font-mono text-[#4A453D] flex items-center gap-2">
             <Users className="w-4 h-4 text-[#C8962A]" />
-            <span>MAX 6 ADJACENT SEATS PER TRANSACTION</span>
+            <span>MAX 6 SEATS PER BOOKING</span>
           </div>
         </div>
 
@@ -59,29 +59,26 @@ export default function TicketCategories({ tiers, onNavigate }) {
                 {/* Price Display */}
                 <div className="pt-2 pb-3 border-y border-[#D8CEBF] space-y-1">
                   <span className="text-[10px] font-mono uppercase text-[#706A61] block">
-                    AUTHORITATIVE PRICE (CENTS & RUPEES)
+                    TICKET PRICE
                   </span>
                   <div className="flex items-baseline justify-between font-mono">
                     <span className="text-2xl sm:text-3xl font-black text-[#15130F]">
-                      {tier.priceCents.toLocaleString()}¢
-                    </span>
-                    <span className="text-sm font-bold text-[#E8472B]">
                       {tier.priceFormatted}
                     </span>
+                    <span className="text-xs font-mono text-[#706A61]">
+                      per seat
+                    </span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#706A61] block">
-                    Integer cents sent to API · Formatted: {tier.priceFormatted}
-                  </span>
                 </div>
 
-                {/* Row & Seat ID Details */}
+                {/* Section Details */}
                 <div className="bg-[#EAE3D6] p-2.5 rounded border border-[#D8CEBF] font-mono text-xs space-y-1">
                   <div className="flex justify-between text-[#4A453D]">
-                    <span className="text-[#706A61]">Seat IDs:</span>
-                    <span className="font-semibold text-[#15130F]">#{tier.seatIdRange[0]} – #{tier.seatIdRange[1]}</span>
+                    <span className="text-[#706A61]">Rows:</span>
+                    <span className="font-semibold text-[#15130F]">{tier.rows}</span>
                   </div>
                   <div className="flex justify-between text-[#4A453D]">
-                    <span className="text-[#706A61]">Row Layout:</span>
+                    <span className="text-[#706A61]">Layout:</span>
                     <span className="font-semibold text-[#15130F]">{tier.seatsPerRow} seats/row</span>
                   </div>
                 </div>
@@ -116,19 +113,19 @@ export default function TicketCategories({ tiers, onNavigate }) {
           ))}
         </div>
 
-        {/* Concurrency Policy Callout */}
+        {/* Seat Policy Callout */}
         <div className="bg-[#EAE3D6] p-4 rounded-lg border border-[#D8CEBF] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#4A453D]">
           <div className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-[#C8962A] flex-shrink-0" />
             <span>
-              <strong>Atomic Multi-Seat Lock:</strong> Selecting up to 6 continuous seats executes an atomic lock in Redis: all seats are reserved together or none.
+              Real-time seat reservations hold your selection for 120 seconds during checkout.
             </span>
           </div>
           <button
-            onClick={() => onNavigate('queue')}
+            onClick={() => onNavigate('seats')}
             className="text-[#E8472B] hover:underline font-bold whitespace-nowrap"
           >
-            Check Waiting Room Status →
+            Explore Live Seat Map →
           </button>
         </div>
       </div>

@@ -13,7 +13,7 @@ export default function Footer() {
               Designed for extreme flash-sale spikes. Eliminates race conditions with Redis single-threaded atomic primitives and real-time WebSocket state synchronization.
             </p>
             <div className="text-[11px] font-mono text-[#706A61] pt-1">
-              Architecture Baseline v1.0 · YUKTIK 2026
+              Architecture Baseline v1.0 · Box Office Platform
             </div>
           </div>
 
@@ -38,7 +38,7 @@ export default function Footer() {
             <ul className="text-xs text-[#4A453D] space-y-1">
               <li>• NGINX Gateway (Round-Robin Port 8000)</li>
               <li>• 2 Stateless FastAPI / Python Workers</li>
-              <li>• Redis Cluster: Mutex Locks & Pub/Sub</li>
+              <li>• Redis Cluster: Real-Time Cache & Pub/Sub</li>
               <li>• PostgreSQL Durable Storage</li>
             </ul>
           </div>
@@ -58,12 +58,10 @@ export default function Footer() {
           <div>
             SEATSURGE ENGINE © 2026 · ALL RIGHTS RESERVED
           </div>
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1 text-[#C8962A]">
-              <Info className="w-3.5 h-3.5" />
-              STATUS: PRE-INTEGRATION UI PREVIEW (PHASE F0)
-            </span>
-            <span className="hidden sm:inline">P95 LATENCY TARGET: &lt; 200ms</span>
+          <div className="flex items-center gap-4 text-xs font-mono text-[#706A61]">
+            <span>Secure Ticket Checkout</span>
+            <span>·</span>
+            <span>Live Availability</span>
           </div>
         </div>
       </div>

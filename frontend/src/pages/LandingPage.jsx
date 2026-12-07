@@ -37,74 +37,7 @@ export default function LandingPage({ onNavigate }) {
       {/* 4. Programme Timeline & Venue Security Policies */}
       <EventDetails event={activeEvent} />
 
-      {/* 5. Engineering Architecture Foundation */}
-      <section className="py-12 border-b border-[#D8CEBF] bg-[#EAE3D6]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-[#E8472B] font-semibold">
-              ENGINEERING FOUNDATION
-            </span>
-            <h2 className="font-editorial text-3xl font-bold text-[#15130F] mt-1">
-              Built to withstand the 60-second flash rush
-            </h2>
-            <p className="text-sm text-[#4A453D] mt-1 max-w-xl">
-              Stateless multi-instance architecture engineered with Redis in-memory concurrency controls and durable PostgreSQL storage.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-[#F4EFE6] p-5 rounded-lg border border-[#D8CEBF] space-y-3">
-              <div className="w-9 h-9 rounded bg-[#15130F] text-[#F4EFE6] flex items-center justify-center font-mono font-bold text-sm">
-                01
-              </div>
-              <h3 className="font-editorial text-lg font-bold text-[#15130F]">
-                Redis Distributed Locking
-              </h3>
-              <p className="text-xs text-[#4A453D] leading-relaxed">
-                Atomic multi-key acquisition for adjacent seats (up to 6). Eliminates race conditions with an all-or-nothing hold guarantee.
-              </p>
-            </div>
-
-            <div className="bg-[#F4EFE6] p-5 rounded-lg border border-[#D8CEBF] space-y-3">
-              <div className="w-9 h-9 rounded bg-[#15130F] text-[#F4EFE6] flex items-center justify-center font-mono font-bold text-sm">
-                02
-              </div>
-              <h3 className="font-editorial text-lg font-bold text-[#15130F]">
-                WebSocket Live Fan-Out
-              </h3>
-              <p className="text-xs text-[#4A453D] leading-relaxed">
-                Sequence-numbered state broadcasts with automatic gap detection and snapshot resynchronization.
-              </p>
-            </div>
-
-            <div className="bg-[#F4EFE6] p-5 rounded-lg border border-[#D8CEBF] space-y-3">
-              <div className="w-9 h-9 rounded bg-[#15130F] text-[#F4EFE6] flex items-center justify-center font-mono font-bold text-sm">
-                03
-              </div>
-              <h3 className="font-editorial text-lg font-bold text-[#15130F]">
-                FIFO Virtual Queue
-              </h3>
-              <p className="text-xs text-[#4A453D] leading-relaxed">
-                Fair token-gated admission via Redis Sorted Sets. Protects seat map APIs from sudden traffic spikes.
-              </p>
-            </div>
-
-            <div className="bg-[#F4EFE6] p-5 rounded-lg border border-[#D8CEBF] space-y-3">
-              <div className="w-9 h-9 rounded bg-[#15130F] text-[#F4EFE6] flex items-center justify-center font-mono font-bold text-sm">
-                04
-              </div>
-              <h3 className="font-editorial text-lg font-bold text-[#15130F]">
-                Idempotent Checkout
-              </h3>
-              <p className="text-xs text-[#4A453D] leading-relaxed">
-                Client unique UUID headers guard every transaction to guarantee zero double charges on network retries.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Discover More Events Catalog */}
+      {/* 5. Discover More Events Catalog */}
       <EventDiscovery onNavigate={onNavigate} />
     </div>
   );

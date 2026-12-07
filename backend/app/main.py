@@ -90,7 +90,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="High-throughput distributed flash-sale ticketing platform for YUKTIK 2026.",
+    description="High-throughput distributed flash-sale ticketing platform.",
     lifespan=lifespan,
     docs_url="/docs",
     redoc_url="/redoc",

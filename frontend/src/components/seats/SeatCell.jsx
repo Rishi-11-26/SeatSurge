@@ -56,7 +56,7 @@ const SeatCell = memo(function SeatCell({
     }
   }
 
-  const tooltipText = `Seat ${seat.row}-${seat.number} · ${seat.section} (${seat.tier}) · ${seat.price_cents?.toLocaleString()}¢ (₹${(seat.price_cents / 100).toFixed(2)}) · [${statusText}]${seat.is_accessible ? ' · Accessible' : ''}`;
+  const tooltipText = `Seat ${seat.row}-${seat.number} · ${seat.section} (${seat.tier}) · ₹${(seat.price_cents / 100).toFixed(2)} · [${statusText}]${seat.is_accessible ? ' · Accessible' : ''}`;
 
   return (
     <div className="relative group/seat flex items-center justify-center">
@@ -92,7 +92,7 @@ const SeatCell = memo(function SeatCell({
             <span className="text-[#C8962A]">({seat.tier})</span>
           </div>
           <div className="text-[#A39C91] text-[9px]">
-            {seat.price_cents?.toLocaleString()}¢ · ₹{(seat.price_cents / 100).toFixed(2)}
+            ₹{(seat.price_cents / 100).toFixed(2)}
           </div>
           <div className="text-[9px] font-semibold">
             Status: <span className={isAvailable ? 'text-[#3F6B4F]' : isSelected ? 'text-[#E8472B]' : 'text-[#C8962A]'}>{statusText}</span>

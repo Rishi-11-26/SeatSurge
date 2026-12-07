@@ -27,7 +27,7 @@ import {
 import { PRIMARY_EVENT } from '../services/eventService';
 
 // ─── Event display constants (match eventService.js PRIMARY_EVENT) ─────────────
-const EVENT_NAME   = PRIMARY_EVENT?.title || 'YUKTIK 2026 Grand Concert';
+const EVENT_NAME   = PRIMARY_EVENT?.title || 'Coldplay: Music of the Spheres — World Tour Finale';
 const EVENT_VENUE  = PRIMARY_EVENT?.venue?.name || 'Surge Arena, Motera';
 const EVENT_DATE   = PRIMARY_EVENT?.dateFormatted || 'Saturday, November 28, 2026';
 const EVENT_TIME   = PRIMARY_EVENT?.time || '19:30 IST';
@@ -212,7 +212,7 @@ export default function QueuePage({ onNavigate }) {
         </div>
         <div className="flex-1 min-w-0">
           <div className="text-[10px] font-mono text-[#C8962A] uppercase tracking-widest mb-0.5">
-            Flash Sale · YUKTIK 2026
+            Flash Sale · Live Box Office
           </div>
           <h1 className="font-editorial text-xl sm:text-2xl font-bold leading-tight truncate">
             {EVENT_NAME}
@@ -223,17 +223,6 @@ export default function QueuePage({ onNavigate }) {
           </div>
         </div>
       </div>
-
-      {/* ── Dev simulation notice ── */}
-      {isMock && status !== QUEUE_STATUS.NOT_JOINED && (
-        <div className="flex items-start gap-2 px-3 py-2 bg-[#F9F3E5] border border-[#C8962A]/40 rounded text-xs font-mono text-[#9E741B]">
-          <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 text-[#C8962A]" />
-          <span>
-            <strong>[DEV SIMULATION]</strong> Queue position and admission are synthesised locally.
-            No real FIFO ordering, Redis Sorted Set or backend admission control is active.
-          </span>
-        </div>
-      )}
 
       {/* ── State Views ── */}
       {status === QUEUE_STATUS.NOT_JOINED && (
@@ -294,9 +283,6 @@ export default function QueuePage({ onNavigate }) {
         <ErrorView error={error} onReconnect={handleReconnect} onRetry={handleRetryFresh} />
       )}
 
-      {/* ── API Contract Card (always shown at bottom) ── */}
-      {status === QUEUE_STATUS.NOT_JOINED && <ApiContractCard />}
-
     </div>
   );
 }
@@ -336,27 +322,18 @@ function NotJoinedView({ onJoinMock, onJoinReal, isJoining, error }) {
           ))}
         </ul>
 
-        <div className="flex flex-col sm:flex-row gap-3 pt-1">
+        <div className="pt-1">
           <button
             onClick={onJoinReal}
             disabled={isJoining}
-            className="flex-1 flex items-center justify-center gap-2 px-5 py-3 bg-[#E8472B] hover:bg-[#C23A20]
+            className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-[#E8472B] hover:bg-[#C23A20]
                        disabled:opacity-60 disabled:cursor-not-allowed text-white rounded text-sm
-                       font-semibold transition-colors"
+                       font-semibold transition-colors shadow-sm"
           >
             {isJoining
               ? <><RefreshCw className="w-4 h-4 animate-spin" /> Entering Queue…</>
               : <><Users className="w-4 h-4" /> Join Live Waiting Room</>
             }
-          </button>
-          <button
-            onClick={onJoinMock}
-            disabled={isJoining}
-            title="Local simulation for testing UI states without backend"
-            className="flex items-center justify-center gap-2 px-4 py-3 bg-[#EAE3D6] hover:bg-[#D8CEBF]
-                       border border-[#D8CEBF] disabled:opacity-60 text-[#4A453D] rounded text-xs font-mono transition-colors"
-          >
-            <span className="text-[10px] font-mono text-[#C8962A] bg-[#F9F3E5] px-1 py-0.5 rounded border border-[#C8962A]/30">SIM</span> Test Simulation
           </button>
         </div>
       </div>
@@ -422,7 +399,6 @@ function WaitingView({ session, progressPercent, fmtWait, isMock, onLeave }) {
             ))}
           </span>
           <span>Monitoring queue</span>
-          {isMock && <span className="text-[#C8962A] font-semibold">(simulated)</span>}
         </div>
       </div>
 
@@ -479,19 +455,10 @@ function AdmittedView({ session, isMock, onProceed }) {
         </div>
       </div>
 
-      {isMock && (
-        <div className="text-[10px] font-mono text-[#9E741B] bg-[#F9F3E5] border border-[#C8962A]/30
-                        rounded px-3 py-1.5 text-center">
-          [DEV SIMULATION] · Admission token generated locally · No real backend queue cleared
-        </div>
-      )}
-
       <div className="bg-[#F4EFE6] border border-[#D8CEBF] rounded px-4 py-3 space-y-2 font-mono text-xs text-[#4A453D]">
         {[
-          ['SESSION',          (session?.session_id || '').substring(0, 8) + '…'],
-          ['ADMISSION TOKEN',  <span className="text-[#3F6B4F] font-semibold">ISSUED (SECURE)</span>],
-          ['TOKEN SCOPE',      'Seat hold API · Single-use'],
-          ['EXPIRES',          '10 minutes from admission'],
+          ['STATUS',     <span className="text-[#3F6B4F] font-semibold">READY TO BOOK</span>],
+          ['TIME LIMIT', '10 minutes to select seats'],
         ].map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4">
             <span className="text-[#706A61]">{k}</span>

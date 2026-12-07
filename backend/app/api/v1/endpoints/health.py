@@ -4,7 +4,7 @@ from fastapi import APIRouter, Response, status
 from app.core.config import settings
 from app.schemas.health import HealthResponse, ReadinessResponse, ServiceStatus
 from app.db.session import check_db_health
-from app.redis.client import check_redis_health
+from app.redis.client import check_redis_health, get_redis_diagnostics
 from app.services.recovery_service import is_recovery_complete
 
 router = APIRouter(tags=["Health & Diagnostics"])
@@ -29,6 +29,7 @@ async def get_health():
         "redis": ServiceStatus(
             status="healthy" if redis_ok else "unreachable",
             latency_ms=round(redis_latency, 2) if redis_ok else None,
+            details=get_redis_diagnostics(),
         ),
     }
 

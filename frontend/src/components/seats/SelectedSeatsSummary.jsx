@@ -87,11 +87,8 @@ export default function SelectedSeatsSummary({
             <div className="text-right font-mono">
               <div className="text-[10px] text-[#A39C91] uppercase">TOTAL ORDER VALUE</div>
               <div className="flex items-baseline gap-2 justify-end">
-                <span className="text-xl sm:text-2xl font-bold text-white">
-                  {totalCents.toLocaleString()}¢
-                </span>
-                <span className="text-sm font-semibold text-[#E8472B]">
-                  (₹{totalRupees})
+                <span className="text-xl sm:text-2xl font-bold text-[#E8472B]">
+                  ₹{totalRupees}
                 </span>
               </div>
             </div>

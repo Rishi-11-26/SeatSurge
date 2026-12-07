@@ -16,10 +16,7 @@ export default function EventHero({ event, onNavigate }) {
                 ACTIVE FLASH SALE · EVENT #{event.id}
               </span>
               <span className="text-xs font-mono text-[#706A61] bg-[#EAE3D6] px-2.5 py-1 rounded border border-[#D8CEBF]">
-                5,040 AUTHORITATIVE SEATS
-              </span>
-              <span className="text-xs font-mono text-[#3F6B4F] bg-[#3F6B4F]/10 px-2.5 py-1 rounded border border-[#3F6B4F]/30 font-semibold">
-                REDIS MUTEX LOCK PROTECTED
+                5,040 RESERVED SEATS
               </span>
             </div>
 
@@ -84,14 +81,14 @@ export default function EventHero({ event, onNavigate }) {
             <div className="bg-[#EAE3D6] border-2 border-[#15130F] rounded-lg shadow-ticket overflow-hidden">
               <div className="bg-[#15130F] text-[#EAE3D6] px-4 py-2.5 flex items-center justify-between font-mono text-xs">
                 <span className="flex items-center gap-1.5 text-[#C8962A]">
-                  <Sparkles className="w-3.5 h-3.5" /> AUTHORITATIVE TIERS
+                  <Sparkles className="w-3.5 h-3.5" /> SEATING TIERS
                 </span>
                 <span className="text-[#E8472B] font-bold">EVENT #{event.id}</span>
               </div>
               <div className="p-5 space-y-3">
                 <div>
                   <span className="text-[10px] font-mono uppercase text-[#706A61] tracking-wider block">
-                    BACKEND SEED ALLOCATION & PRICING
+                    SEAT ALLOCATION & PRICING
                   </span>
                   <div className="mt-2 space-y-1.5 font-mono text-xs">
                     {/* VIP */}
@@ -101,8 +98,7 @@ export default function EventHero({ event, onNavigate }) {
                         <span className="text-[10px] text-[#706A61]">240 seats · Floor VIP</span>
                       </div>
                       <div className="text-right">
-                        <span className="font-bold text-[#E8472B] block">15,000¢</span>
-                        <span className="text-[10px] text-[#706A61]">₹150.00</span>
+                        <span className="font-bold text-[#E8472B] block text-sm">₹150.00</span>
                       </div>
                     </div>
                     {/* PREMIUM */}
@@ -112,8 +108,7 @@ export default function EventHero({ event, onNavigate }) {
                         <span className="text-[10px] text-[#706A61]">1,200 seats · Lower Bowl</span>
                       </div>
                       <div className="text-right">
-                        <span className="font-bold text-[#C8962A] block">7,500¢</span>
-                        <span className="text-[10px] text-[#706A61]">₹75.00</span>
+                        <span className="font-bold text-[#C8962A] block text-sm">₹75.00</span>
                       </div>
                     </div>
                     {/* STANDARD */}
@@ -123,8 +118,7 @@ export default function EventHero({ event, onNavigate }) {
                         <span className="text-[10px] text-[#706A61]">3,600 seats · Upper Bowl</span>
                       </div>
                       <div className="text-right">
-                        <span className="font-bold text-[#3F6B4F] block">3,500¢</span>
-                        <span className="text-[10px] text-[#706A61]">₹35.00</span>
+                        <span className="font-bold text-[#3F6B4F] block text-sm">₹35.00</span>
                       </div>
                     </div>
                   </div>
@@ -134,10 +128,10 @@ export default function EventHero({ event, onNavigate }) {
 
                 <div className="bg-[#F4EFE6] p-3 rounded border border-[#D8CEBF] text-[11px] font-mono space-y-1 text-[#4A453D]">
                   <div className="flex items-center gap-1 text-[#3F6B4F] font-bold">
-                    <ShieldCheck className="w-3.5 h-3.5" /> ZERO DOUBLE BOOKING LOCK
+                    <ShieldCheck className="w-3.5 h-3.5" /> 100% SECURE RESERVATIONS
                   </div>
                   <p className="text-[10px] text-[#706A61] leading-tight">
-                    Atomic Redis multi-key locks ensure zero double bookings across cluster instances.
+                    Selected seats are temporarily reserved for you during checkout.
                   </p>
                 </div>
 

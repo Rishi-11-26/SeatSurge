@@ -27,15 +27,12 @@ export default function EventDiscovery({ onSelectEvent, onNavigate }) {
               <span className="text-xs font-mono uppercase tracking-widest text-[#E8472B] font-semibold">
                 EVENT DISCOVERY & SHOWCASE CATALOGUE
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EAE3D6] text-[#706A61] border border-[#D8CEBF]">
-                EVENT #1 AUTHORITATIVE · OTHERS ARE DEV MOCKS
-              </span>
             </div>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#15130F] mt-1">
               Upcoming Stadium & Arena Shows
             </h2>
             <p className="text-sm text-[#4A453D] mt-1">
-              Explore the primary flash-sale event alongside developmental mock events for discovery prototyping.
+              Explore headline live concerts, sports tournaments, and orchestral symphony performances.
             </p>
           </div>
 
@@ -91,11 +88,11 @@ export default function EventDiscovery({ onSelectEvent, onNavigate }) {
                     {isLive ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#E8472B] text-white text-[11px] font-mono font-bold tracking-wider">
                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
-                        AUTHORITATIVE SALE (EVENT #1)
+                        LIVE FLASH SALE
                       </span>
                     ) : (
                       <span className="px-2 py-0.5 rounded bg-[#D8CEBF] text-[#4A453D] text-[10px] font-mono font-bold">
-                        DEV MOCK · {event.status}
+                        {event.status === 'COMING_SOON' ? 'BOOKING OPENS SOON' : 'UPCOMING'}
                       </span>
                     )}
 
@@ -125,29 +122,24 @@ export default function EventDiscovery({ onSelectEvent, onNavigate }) {
                     </div>
                     <div className="flex items-center justify-between pt-1 text-[11px] text-[#706A61]">
                       <span>CAPACITY: {event.totalSeats?.toLocaleString()} SEATS</span>
-                      <span className="font-bold text-[#15130F]">{event.priceRange || '3,500¢ – 15,000¢'}</span>
+                      <span className="font-bold text-[#15130F]">{event.priceRange || '₹35 – ₹150'}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Bottom Action */}
                 <div className="pt-5 mt-4 border-t border-[#D8CEBF]">
-                  {isLive ? (
-                    <button
-                      onClick={() => onNavigate('queue')}
-                      className="w-full py-2.5 bg-[#E8472B] hover:bg-[#C23A20] text-white rounded font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm"
-                    >
-                      <span>Enter Waiting Room</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => onNavigate('landing')}
-                      className="w-full py-2.5 bg-[#F4EFE6] hover:bg-[#EAE3D6] text-[#4A453D] border border-[#C5BCAD] rounded font-mono text-xs font-medium uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
-                    >
-                      <span>Dev Mock Preview Only</span>
-                    </button>
-                  )}
+                  <button
+                    onClick={() => onNavigate('seats')}
+                    className={`w-full py-2.5 rounded font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm ${
+                      isLive
+                        ? 'bg-[#E8472B] hover:bg-[#C23A20] text-white'
+                        : 'bg-[#15130F] hover:bg-[#2A2620] text-[#F4EFE6]'
+                    }`}
+                  >
+                    <span>{isLive ? 'Select Seats' : 'View Arena Seats'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
             );

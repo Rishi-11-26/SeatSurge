@@ -130,12 +130,12 @@ export const PRIMARY_EVENT = {
     { time: "21:30", act: "Synchronized Eco-Pyrotechnic Finale", stage: "Arena Sky" }
   ],
 
-  // Static Illustrative Venue Policies (Editorial Content)
+  // Venue & Booking Policies
   policies: [
-    { title: "Zero Double Bookings", desc: "Every held seat is guarded by atomic Redis single-transaction Lua locks." },
-    { title: "120-Second Hold Window", desc: "Strict 2-minute hold timer enforced by the background expiration reaper." },
-    { title: "Max 6 Adjacent Seats", desc: "Group bookings are strictly capped at 6 continuous seats per transaction." },
-    { title: "Dynamic QR Ingress", desc: "Digital verifiable passes issued immediately upon backend payment confirmation." }
+    { title: "Instant Seat Protection", desc: "Your selected seats are locked exclusively for you the moment you proceed to checkout." },
+    { title: "2-Minute Checkout Hold", desc: "You have 2 full minutes to complete payment before your reserved seats are released." },
+    { title: "Up to 6 Tickets", desc: "Book up to 6 seats in any section in a single order." },
+    { title: "Instant Digital Ticket", desc: "Get your scannable QR entry pass immediately after payment." }
   ]
 };
 
@@ -185,7 +185,7 @@ export const DISCOVERY_EVENTS = [
       city: "Ahmedabad, India",
       totalSeats: 5040
     },
-    priceRange: "3,500¢ – 15,000¢ (₹35 – ₹150)",
+    priceRange: "₹35 – ₹150",
     totalSeats: 5040
   },
   {
@@ -205,7 +205,7 @@ export const DISCOVERY_EVENTS = [
       city: "Ahmedabad, India",
       totalSeats: 5040
     },
-    priceRange: "3,500¢ – 15,000¢ (₹35 – ₹150)",
+    priceRange: "₹35 – ₹150",
     totalSeats: 5040
   },
   {
@@ -225,7 +225,7 @@ export const DISCOVERY_EVENTS = [
       city: "Mumbai, India",
       totalSeats: 2500
     },
-    priceRange: "3,500¢ – 15,000¢ (₹35 – ₹150)",
+    priceRange: "₹35 – ₹150",
     totalSeats: 2500
   }
 ];

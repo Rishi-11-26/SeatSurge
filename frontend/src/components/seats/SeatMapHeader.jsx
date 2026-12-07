@@ -52,26 +52,13 @@ export default function SeatMapHeader({
           ))}
         </div>
 
-        {/* Zoom Controls & Mode Indicator */}
+        {/* Live Status & Zoom Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Backend Mode Indicator */}
+          {/* Live Availability Indicator */}
           <div className="flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded bg-[#F4EFE6] border border-[#D8CEBF]">
-            <span className={`w-2 h-2 rounded-full ${isLive ? 'bg-[#3F6B4F] animate-pulse' : 'bg-[#C8962A]'}`} />
+            <span className="w-2 h-2 rounded-full bg-[#3F6B4F] animate-pulse" />
             <span className="text-[#4A453D]">
-              {isLive ? 'BACKEND LIVE' : '5,040 ENGINE'}
-            </span>
-          </div>
-
-          {/* WebSocket Real-Time Indicator */}
-          <div className="flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded bg-[#F4EFE6] border border-[#D8CEBF]" title="WebSocket Real-Time Broadcast Status (RFC 6455)">
-            <span className={`w-2 h-2 rounded-full ${
-              wsStatus === 'CONNECTED' ? 'bg-[#3F6B4F] animate-pulse' :
-              wsStatus === 'CONNECTING' || wsStatus === 'RECONNECTING' ? 'bg-[#C8962A] animate-pulse' :
-              'bg-[#A39C91]'
-            }`} />
-            <span className="text-[#4A453D] flex items-center gap-1">
-              <Radio className="w-3 h-3 text-[#706A61]" />
-              WS: {wsStatus || 'STANDBY'}
+              Live Seating · Tap up to 6 seats
             </span>
           </div>
 

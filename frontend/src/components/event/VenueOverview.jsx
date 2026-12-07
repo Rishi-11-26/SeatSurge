@@ -14,7 +14,7 @@ export default function VenueOverview({ event, onNavigate }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#E8472B] font-semibold">
-              VENUE ARCHITECTURE & CAPACITIES
+              VENUE GUIDE
             </span>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#15130F] mt-1">
               {event.venue.name} Layout
@@ -63,7 +63,7 @@ export default function VenueOverview({ event, onNavigate }) {
                   <div className="flex items-center justify-between px-4">
                     <span>FLOOR VIP</span>
                     <span className="text-[10px] opacity-90">ROWS A–D · 240 SEATS (60/ROW)</span>
-                    <span>15,000¢ (₹150)</span>
+                    <span>₹150</span>
                   </div>
                 </button>
 
@@ -79,7 +79,7 @@ export default function VenueOverview({ event, onNavigate }) {
                   <div className="flex items-center justify-between px-4">
                     <span>LOWER BOWL PREMIUM</span>
                     <span className="text-[10px] opacity-90">ROWS E–P · 1,200 SEATS (100/ROW)</span>
-                    <span>7,500¢ (₹75)</span>
+                    <span>₹75</span>
                   </div>
                 </button>
 
@@ -95,7 +95,7 @@ export default function VenueOverview({ event, onNavigate }) {
                   <div className="flex items-center justify-between px-4">
                     <span>UPPER BOWL STANDARD</span>
                     <span className="text-[10px] opacity-90">ROWS Q–Z & AA–AH · 3,600 SEATS (200/ROW)</span>
-                    <span>3,500¢ (₹35)</span>
+                    <span>₹35</span>
                   </div>
                 </button>
               </div>
@@ -110,7 +110,7 @@ export default function VenueOverview({ event, onNavigate }) {
 
             {/* Micro Caption */}
             <p className="text-[11px] text-[#706A61] font-mono text-center">
-              Click any section above to inspect backend row bounds, seat count, and authoritative pricing.
+              Click any section above to inspect section details, seat count, and pricing.
             </p>
           </div>
 
@@ -145,12 +145,12 @@ export default function VenueOverview({ event, onNavigate }) {
                 <span className="font-bold text-[#15130F] text-sm">{currentTier.rows}</span>
               </div>
               <div className="bg-[#F4EFE6] p-3 rounded border border-[#D8CEBF]">
-                <span className="text-[#706A61] block text-[10px]">SEAT ID RANGE</span>
-                <span className="font-bold text-[#15130F] text-sm">#{currentTier.seatIdRange[0]} – #{currentTier.seatIdRange[1]}</span>
+                <span className="text-[#706A61] block text-[10px]">SEATS PER ROW</span>
+                <span className="font-bold text-[#15130F] text-sm">{currentTier.seatsPerRow} Seats</span>
               </div>
               <div className="bg-[#F4EFE6] p-3 rounded border border-[#D8CEBF]">
-                <span className="text-[#706A61] block text-[10px]">PRICE (CENTS / RUPEES)</span>
-                <span className="font-bold text-[#E8472B] text-sm">{currentTier.priceCents.toLocaleString()}¢ ({currentTier.priceFormatted})</span>
+                <span className="text-[#706A61] block text-[10px]">TICKET PRICE</span>
+                <span className="font-bold text-[#E8472B] text-sm">{currentTier.priceFormatted}</span>
               </div>
             </div>
 

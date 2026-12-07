@@ -51,7 +51,7 @@ export default function GroupSelectModal({
           </div>
           <div className="flex justify-between text-[#706A61]">
             <span>Per Seat Price:</span>
-            <span>{startSeat.price_cents?.toLocaleString()}¢ (₹{(startSeat.price_cents / 100).toFixed(2)})</span>
+            <span>₹{(startSeat.price_cents / 100).toFixed(2)}</span>
           </div>
         </div>
 

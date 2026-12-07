@@ -37,7 +37,7 @@ import {
 } from '../services/checkoutService';
 import { PRIMARY_EVENT } from '../services/eventService';
 
-const EVENT_NAME   = PRIMARY_EVENT?.title  || 'YUKTIK 2026 Grand Concert';
+const EVENT_NAME   = PRIMARY_EVENT?.title  || 'Coldplay: Music of the Spheres — World Tour Finale';
 const EVENT_VENUE  = PRIMARY_EVENT?.venue?.name || 'Surge Arena, Motera';
 const EVENT_DATE   = PRIMARY_EVENT?.dateFormatted || 'Saturday, November 28, 2026';
 const EVENT_TIME   = PRIMARY_EVENT?.time || '19:30 IST';
@@ -392,7 +392,6 @@ export default function CheckoutPage({ onNavigate }) {
                   Total Payable
                 </span>
                 <div className="text-right font-mono">
-                  <div className="text-xs text-[#4A453D]">{totalCents.toLocaleString()} cents</div>
                   <div className="text-lg font-bold text-[#E8472B]">{formatRupees(totalCents)}</div>
                 </div>
               </div>

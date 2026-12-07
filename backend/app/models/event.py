@@ -11,7 +11,7 @@ class Event(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    venue_name: Mapped[str] = mapped_column(String(255), nullable=False, default="YUKTIK Arena")
+    venue_name: Mapped[str] = mapped_column(String(255), nullable=False, default="Surge Arena")
     total_seats: Mapped[int] = mapped_column(Integer, nullable=False, default=5040)
     start_time: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
