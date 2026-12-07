@@ -4,13 +4,16 @@ import SectionGrid from '../components/seats/SectionGrid';
 import SelectedSeatsSummary from '../components/seats/SelectedSeatsSummary';
 import GroupSelectModal from '../components/seats/GroupSelectModal';
 import { loadSeatMap, validateGroupAdjacency } from '../services/seatService';
+import { getEventById } from '../services/eventService';
 import { createSeatHold, enterQueue } from '../services/api';
 import { getAdmissionToken } from '../services/queueService';
 import { getActiveHold, releaseActiveHold } from '../services/checkoutService';
 import { websocketService, WS_STATUS } from '../services/websocketService';
-import { AlertCircle, CheckCircle, RefreshCw, AlertTriangle, ShieldCheck, Wifi, WifiOff, Clock } from 'lucide-react';
+import { AlertCircle, CheckCircle, RefreshCw, AlertTriangle, ShieldCheck, Wifi, WifiOff, Clock, Ticket } from 'lucide-react';
 
-export default function SeatsPage({ onNavigate }) {
+export default function SeatsPage({ eventId = 1, onNavigate }) {
+  const currentEvent = getEventById(eventId);
+  const numericEventId = Number(eventId) || 1;
   const [seats, setSeats] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isLive, setIsLive] = useState(false);
@@ -48,8 +51,9 @@ export default function SeatsPage({ onNavigate }) {
   // Load seats from REST endpoint (auto-falls back cleanly if offline)
   const fetchSeats = useCallback(async () => {
     setIsLoading(true);
+    setSelectedSeatIds([]);
     try {
-      const result = await loadSeatMap(1, { mode: 'auto' });
+      const result = await loadSeatMap(numericEventId, { mode: numericEventId === 1 ? 'auto' : 'mock' });
       setSeats(result.seats);
       setIsLive(result.isLive);
 
@@ -65,7 +69,7 @@ export default function SeatsPage({ onNavigate }) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [numericEventId]);
 
   // Initial load and WebSocket setup
   useEffect(() => {
@@ -238,8 +242,8 @@ export default function SeatsPage({ onNavigate }) {
       let admissionToken = getAdmissionToken();
       let holdData = null;
 
-      // Auto-acquire an admission token if user navigated straight to Seat Map
-      if (!admissionToken) {
+      // Auto-acquire an admission token if user navigated straight to Seat Map (for live event #1)
+      if (numericEventId === 1 && !admissionToken) {
         try {
           const qRes = await enterQueue(1);
           if (qRes?.admission_token) {
@@ -251,7 +255,7 @@ export default function SeatsPage({ onNavigate }) {
         }
       }
 
-      if (admissionToken) {
+      if (numericEventId === 1 && admissionToken) {
         try {
           holdData = await createSeatHold({
             eventId: 1,
@@ -300,7 +304,7 @@ export default function SeatsPage({ onNavigate }) {
         await new Promise(r => setTimeout(r, 300));
         holdData = {
           hold_id: 'hld_' + Math.random().toString(36).substring(2, 10),
-          event_id: 1,
+          event_id: numericEventId,
           seat_ids: selected.map(s => s.id),
           time_remaining_seconds: 120,
           expires_at: new Date(Date.now() + 120000).toISOString(),
@@ -348,6 +352,21 @@ export default function SeatsPage({ onNavigate }) {
 
   return (
     <div className="flex flex-col min-h-[calc(100vh-140px)] relative">
+      {/* Selected Event Banner */}
+      <div className="bg-[#15130F] text-[#F4EFE6] px-4 py-3 border-b border-[#2A2620]">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Ticket className="w-4 h-4 text-[#E8472B] flex-shrink-0" />
+            <span className="font-editorial font-bold text-sm sm:text-base truncate">
+              {currentEvent.title}
+            </span>
+          </div>
+          <div className="text-xs text-[#A39C91]">
+            {currentEvent.venue?.name} · {currentEvent.dateFormatted} · {currentEvent.time}
+          </div>
+        </div>
+      </div>
+
       {/* Existing Active Hold Banner */}
       {activeHoldState && !activeHoldState.isExpired && (
         <div className="bg-[#F9F3E5] border-b border-[#C8962A]/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#15130F]">

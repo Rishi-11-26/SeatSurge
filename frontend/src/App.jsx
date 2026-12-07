@@ -18,6 +18,11 @@ export default function App() {
     return parseHash(window.location.hash);
   });
 
+  const [selectedEventId, setSelectedEventId] = useState(() => {
+    const saved = Number(localStorage.getItem('seatsurge_selected_event_id'));
+    return saved >= 1 && saved <= 4 ? saved : 1;
+  });
+
   // Synchronize route with URL hash changes (back/forward, direct link, refresh)
   useEffect(() => {
     const handleHashChange = () => {
@@ -36,14 +41,42 @@ export default function App() {
     } else {
       setActiveRoute(route);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectEvent = (eventId) => {
+    const id = Number(eventId) || 1;
+    setSelectedEventId(id);
+    localStorage.setItem('seatsurge_selected_event_id', String(id));
   };
 
   return (
     <AppLayout activeRoute={activeRoute} onNavigate={navigateTo}>
-      {activeRoute === 'landing'  && <LandingPage  onNavigate={navigateTo} />}
-      {activeRoute === 'queue'    && <QueuePage    onNavigate={navigateTo} />}
-      {activeRoute === 'seats'    && <SeatsPage    onNavigate={navigateTo} />}
-      {activeRoute === 'checkout' && <CheckoutPage onNavigate={navigateTo} />}
+      {activeRoute === 'landing'  && (
+        <LandingPage
+          eventId={selectedEventId}
+          onSelectEvent={handleSelectEvent}
+          onNavigate={navigateTo}
+        />
+      )}
+      {activeRoute === 'queue' && (
+        <QueuePage
+          eventId={selectedEventId}
+          onNavigate={navigateTo}
+        />
+      )}
+      {activeRoute === 'seats' && (
+        <SeatsPage
+          eventId={selectedEventId}
+          onNavigate={navigateTo}
+        />
+      )}
+      {activeRoute === 'checkout' && (
+        <CheckoutPage
+          eventId={selectedEventId}
+          onNavigate={navigateTo}
+        />
+      )}
     </AppLayout>
   );
 }

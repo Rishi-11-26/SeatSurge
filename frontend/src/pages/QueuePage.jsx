@@ -24,17 +24,16 @@ import {
   pollQueueReal,
   leaveQueueReal,
 } from '../services/queueService';
-import { PRIMARY_EVENT } from '../services/eventService';
-
-// ─── Event display constants (match eventService.js PRIMARY_EVENT) ─────────────
-const EVENT_NAME   = PRIMARY_EVENT?.title || 'Coldplay: Music of the Spheres — World Tour Finale';
-const EVENT_VENUE  = PRIMARY_EVENT?.venue?.name || 'Surge Arena, Motera';
-const EVENT_DATE   = PRIMARY_EVENT?.dateFormatted || 'Saturday, November 28, 2026';
-const EVENT_TIME   = PRIMARY_EVENT?.time || '19:30 IST';
-const EVENT_ID     = PRIMARY_EVENT?.id || 1;
+import { getEventById } from '../services/eventService';
 
 // ─── Main Component ────────────────────────────────────────────────────────────
-export default function QueuePage({ onNavigate }) {
+export default function QueuePage({ eventId = 1, onNavigate }) {
+  const currentEvent = getEventById(eventId);
+  const EVENT_NAME   = currentEvent.title;
+  const EVENT_VENUE  = currentEvent.venue?.name || 'Surge Arena, Motera';
+  const EVENT_DATE   = currentEvent.dateFormatted;
+  const EVENT_TIME   = currentEvent.time;
+  const EVENT_ID     = currentEvent.id || 1;
   const [status,         setStatus]         = useState(QUEUE_STATUS.NOT_JOINED);
   const [session,        setSession]         = useState(null);
   const [isMock,         setIsMock]          = useState(false);

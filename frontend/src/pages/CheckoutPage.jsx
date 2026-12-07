@@ -35,12 +35,8 @@ import {
   processPaymentMock,
   processPaymentReal,
 } from '../services/checkoutService';
-import { PRIMARY_EVENT } from '../services/eventService';
+import { getEventById } from '../services/eventService';
 
-const EVENT_NAME   = PRIMARY_EVENT?.title  || 'Coldplay: Music of the Spheres — World Tour Finale';
-const EVENT_VENUE  = PRIMARY_EVENT?.venue?.name || 'Surge Arena, Motera';
-const EVENT_DATE   = PRIMARY_EVENT?.dateFormatted || 'Saturday, November 28, 2026';
-const EVENT_TIME   = PRIMARY_EVENT?.time || '19:30 IST';
 const HOLD_TTL_S   = 120;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -56,7 +52,7 @@ function formatCountdown(secs) {
 }
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
-export default function CheckoutPage({ onNavigate }) {
+export default function CheckoutPage({ eventId = 1, onNavigate }) {
   const [view,            setView]            = useState('checkout'); // checkout | confirmation
   const [hold,            setHold]            = useState(null);
   const [confirmedSeats,  setConfirmedSeats]  = useState([]);
@@ -209,6 +205,11 @@ export default function CheckoutPage({ onNavigate }) {
   }, [hold]);
 
   const holdId = hold?.hold_id || hold?._sim_id;
+  const activeEvent = getEventById(hold?.event_id || eventId);
+  const EVENT_NAME  = activeEvent.title;
+  const EVENT_VENUE = activeEvent.venue?.name || 'Surge Arena, Motera';
+  const EVENT_DATE  = activeEvent.dateFormatted;
+  const EVENT_TIME  = activeEvent.time;
 
   // ── Render: Confirmation (Always prioritize confirmed ticket!) ──────────
   if (view === 'confirmation') {
@@ -219,6 +220,7 @@ export default function CheckoutPage({ onNavigate }) {
         totalCents={confirmedTotal > 0 ? confirmedTotal : totalCents}
         buyerName={buyerName.trim()}
         buyerEmail={buyerEmail.trim()}
+        eventInfo={activeEvent}
         onNavigate={onNavigate}
       />
     );
@@ -801,7 +803,11 @@ function downloadTicket({ bookingRef, seats, totalCents, confirmedAt, eventName,
 }
 
 // ─── Confirmation View ────────────────────────────────────────────────────────
-function ConfirmationView({ paymentResult, seats, totalCents, buyerName, buyerEmail, onNavigate }) {
+function ConfirmationView({ paymentResult, seats, totalCents, buyerName, buyerEmail, eventInfo, onNavigate }) {
+  const EVENT_NAME  = eventInfo?.title || 'SeatSurge Live Event';
+  const EVENT_VENUE = eventInfo?.venue?.name || 'Surge Arena, Motera';
+  const EVENT_DATE  = eventInfo?.dateFormatted || '';
+  const EVENT_TIME  = eventInfo?.time || '19:30 IST';
   const bookingRef  = paymentResult?.booking_id || ('SS-' + Date.now().toString(36).toUpperCase());
   const confirmedAt = paymentResult?.confirmed_at
     ? new Date(paymentResult.confirmed_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })

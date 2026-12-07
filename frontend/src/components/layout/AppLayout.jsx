@@ -9,7 +9,7 @@ export default function AppLayout({ activeRoute, onNavigate, children }) {
       <main className="flex-grow">
         {children}
       </main>
-      <Footer />
+      <Footer onNavigate={onNavigate} />
     </div>
   );
 }

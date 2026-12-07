@@ -22,6 +22,25 @@
 
 import { getEvent, getEvents } from './api.js';
 
+function getUpcomingDate(daysAhead) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
+  return {
+    iso: d.toISOString().split('T')[0],
+    formatted: d.toLocaleDateString('en-IN', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }),
+  };
+}
+
+const DATE_EVENT_1 = getUpcomingDate(14);
+const DATE_EVENT_2 = getUpcomingDate(24);
+const DATE_EVENT_3 = getUpcomingDate(38);
+const DATE_EVENT_4 = getUpcomingDate(52);
+
 export const PRIMARY_EVENT = {
   id: 1, // Authoritative Event ID
   title: "Coldplay: Music of the Spheres — World Tour Finale",
@@ -29,8 +48,8 @@ export const PRIMARY_EVENT = {
   headline: "Live from Surge Arena, Motera (5,040 Capacity Showcase)",
   category: "Concert",
   genre: "Alternative Rock / Stadium Pop",
-  dateIso: "2026-11-28",
-  dateFormatted: "Saturday, November 28, 2026",
+  dateIso: DATE_EVENT_1.iso,
+  dateFormatted: DATE_EVENT_1.formatted,
   time: "19:30 IST",
   doorsOpen: "17:00 IST",
   status: "FLASH_SALE_ACTIVE",
@@ -170,15 +189,15 @@ export const DISCOVERY_EVENTS = [
   PRIMARY_EVENT,
   {
     id: 2,
-    title: "ICC T20 Championship 2026: Grand Finale",
+    title: "ICC T20 Championship: Grand Finale",
     shortTitle: "ICC T20 Final",
     headline: "India vs Australia — World Cup Showdown",
     category: "Sports",
     genre: "Cricket / International T20",
-    dateIso: "2026-12-06",
-    dateFormatted: "Sunday, December 6, 2026",
+    dateIso: DATE_EVENT_2.iso,
+    dateFormatted: DATE_EVENT_2.formatted,
     time: "19:00 IST",
-    status: "COMING_SOON",
+    status: "BOOKING_OPEN",
     isMock: true,
     venue: {
       name: "Surge Arena, Motera",
@@ -195,10 +214,10 @@ export const DISCOVERY_EVENTS = [
     headline: "Complete 100-Piece Orchestra & Choir",
     category: "Concert",
     genre: "Orchestral / World Cinema",
-    dateIso: "2026-12-19",
-    dateFormatted: "Saturday, December 19, 2026",
+    dateIso: DATE_EVENT_3.iso,
+    dateFormatted: DATE_EVENT_3.formatted,
     time: "18:30 IST",
-    status: "COMING_SOON",
+    status: "BOOKING_OPEN",
     isMock: true,
     venue: {
       name: "Surge Arena, Motera",
@@ -215,22 +234,33 @@ export const DISCOVERY_EVENTS = [
     headline: "Conducted by Sir Simon Rattle",
     category: "Theatre",
     genre: "Classical / Orchestral",
-    dateIso: "2027-01-15",
-    dateFormatted: "Friday, January 15, 2027",
+    dateIso: DATE_EVENT_4.iso,
+    dateFormatted: DATE_EVENT_4.formatted,
     time: "20:00 IST",
-    status: "UPCOMING",
+    status: "BOOKING_OPEN",
     isMock: true,
     venue: {
       name: "Surge Hall of Symphony",
       city: "Mumbai, India",
-      totalSeats: 2500
+      totalSeats: 5040
     },
     priceRange: "₹35 – ₹150",
-    totalSeats: 2500
+    totalSeats: 5040
   }
 ];
 
 export function getEventById(id) {
   const numericId = Number(id);
-  return DISCOVERY_EVENTS.find(e => e.id === numericId) || PRIMARY_EVENT;
+  const found = DISCOVERY_EVENTS.find(e => e.id === numericId) || PRIMARY_EVENT;
+  return {
+    ...PRIMARY_EVENT,
+    ...found,
+    venue: {
+      ...PRIMARY_EVENT.venue,
+      ...(found.venue || {}),
+    },
+    tiers: found.tiers || PRIMARY_EVENT.tiers,
+    lineup: found.lineup || PRIMARY_EVENT.lineup,
+    policies: found.policies || PRIMARY_EVENT.policies,
+  };
 }

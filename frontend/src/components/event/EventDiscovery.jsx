@@ -91,8 +91,8 @@ export default function EventDiscovery({ onSelectEvent, onNavigate }) {
                         LIVE FLASH SALE
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded bg-[#D8CEBF] text-[#4A453D] text-[10px] font-mono font-bold">
-                        {event.status === 'COMING_SOON' ? 'BOOKING OPENS SOON' : 'UPCOMING'}
+                      <span className="px-2 py-0.5 rounded bg-[#3F6B4F]/15 text-[#3F6B4F] border border-[#3F6B4F]/30 text-[10px] font-mono font-bold">
+                        BOOKING OPEN
                       </span>
                     )}
 
@@ -130,14 +130,17 @@ export default function EventDiscovery({ onSelectEvent, onNavigate }) {
                 {/* Bottom Action */}
                 <div className="pt-5 mt-4 border-t border-[#D8CEBF]">
                   <button
-                    onClick={() => onNavigate('seats')}
+                    onClick={() => {
+                      onSelectEvent?.(event.id);
+                      onNavigate('seats');
+                    }}
                     className={`w-full py-2.5 rounded font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm ${
                       isLive
                         ? 'bg-[#E8472B] hover:bg-[#C23A20] text-white'
                         : 'bg-[#15130F] hover:bg-[#2A2620] text-[#F4EFE6]'
                     }`}
                   >
-                    <span>{isLive ? 'Select Seats' : 'View Arena Seats'}</span>
+                    <span>{isLive ? 'Select Seats' : 'Book Tickets'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

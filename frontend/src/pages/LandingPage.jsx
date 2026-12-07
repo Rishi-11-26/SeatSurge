@@ -1,27 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { PRIMARY_EVENT, fetchAuthoritativeEvent } from '../services/eventService';
+import { PRIMARY_EVENT, getEventById, fetchAuthoritativeEvent } from '../services/eventService';
 import EventHero from '../components/event/EventHero';
 import VenueOverview from '../components/event/VenueOverview';
 import TicketCategories from '../components/event/TicketCategories';
 import EventDetails from '../components/event/EventDetails';
 import EventDiscovery from '../components/event/EventDiscovery';
-import { Info, Wifi } from 'lucide-react';
 
-export default function LandingPage({ onNavigate }) {
-  const [activeEvent, setActiveEvent] = useState(PRIMARY_EVENT);
+export default function LandingPage({ eventId = 1, onSelectEvent, onNavigate }) {
+  const [activeEvent, setActiveEvent] = useState(() => getEventById(eventId));
 
-  // Probe live event from backend API (GET /api/v1/events/1)
   useEffect(() => {
+    const baseEvent = getEventById(eventId);
+    setActiveEvent(baseEvent);
+
     let isMounted = true;
-    fetchAuthoritativeEvent(1).then(liveEvent => {
-      if (isMounted && liveEvent) {
-        setActiveEvent(liveEvent);
-      }
-    });
+    if (Number(eventId) === 1) {
+      fetchAuthoritativeEvent(1).then(liveEvent => {
+        if (isMounted && liveEvent) {
+          setActiveEvent(liveEvent);
+        }
+      });
+    }
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [eventId]);
 
   return (
     <div className="space-y-0">
@@ -31,14 +34,14 @@ export default function LandingPage({ onNavigate }) {
       {/* 2. Venue Overview & 3D Interactive Bowl */}
       <VenueOverview event={activeEvent} onNavigate={onNavigate} />
 
-      {/* 3. Authoritative Ticket Categories & Pricing Tiers */}
+      {/* 3. Ticket Categories & Pricing Tiers */}
       <TicketCategories tiers={activeEvent.tiers} onNavigate={onNavigate} />
 
       {/* 4. Programme Timeline & Venue Security Policies */}
       <EventDetails event={activeEvent} />
 
       {/* 5. Discover More Events Catalog */}
-      <EventDiscovery onNavigate={onNavigate} />
+      <EventDiscovery onSelectEvent={onSelectEvent} onNavigate={onNavigate} />
     </div>
   );
 }
