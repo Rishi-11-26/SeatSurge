@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 class ServiceStatus(BaseModel):
     status: str
     latency_ms: Optional[float] = None
-    details: Optional[str] = None
+    details: Optional[Any] = None
 
 
 class HealthResponse(BaseModel):
