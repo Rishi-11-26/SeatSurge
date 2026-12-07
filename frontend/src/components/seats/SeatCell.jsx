@@ -72,8 +72,6 @@ const SeatCell = memo(function SeatCell({
       >
         {icon ? (
           icon
-        ) : seat.is_accessible ? (
-          <Accessibility className="w-2.5 h-2.5 opacity-80" />
         ) : (
           <span className="text-[9px] font-semibold leading-none">{seat.number}</span>
         )}
