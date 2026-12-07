@@ -19,6 +19,7 @@
 import React, {
   useState, useEffect, useRef, useCallback, useMemo,
 } from 'react';
+import { jsPDF } from 'jspdf';
 import {
   ShieldCheck, Clock, AlertCircle, CheckCircle, XCircle,
   RefreshCw, CreditCard, ArrowLeft, Ticket, Info,
@@ -762,44 +763,126 @@ function QRCodeCanvas({ data, size = 160 }) {
       }
     }
   }, [data, size]);
-  return <canvas ref={canvasRef} width={size} height={size} className="rounded" />;
+  return <canvas id="seatsurge-qr-canvas" ref={canvasRef} width={size} height={size} className="rounded" />;
 }
 
-// ─── Ticket Download ──────────────────────────────────────────────────────────
+// ─── Ticket PDF Download ──────────────────────────────────────────────────────
 function downloadTicket({ bookingRef, seats, totalCents, confirmedAt, eventName, eventVenue, eventDate, eventTime, buyerName, buyerEmail }) {
-  const holderLines = [];
-  if (buyerName) holderLines.push(`║  NAME:    ${buyerName.slice(0, 39).padEnd(39)}║`);
-  if (buyerEmail) holderLines.push(`║  EMAIL:   ${buyerEmail.slice(0, 39).padEnd(39)}║`);
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const pageW = doc.internal.pageSize.getWidth();
+  const margin = 40;
+  const cardW = pageW - margin * 2;
 
-  const lines = [
-    '╔══════════════════════════════════════════════════╗',
-    '║           SEATSURGE — E-TICKET                   ║',
-    '╠══════════════════════════════════════════════════╣',
-    `║  EVENT:   ${eventName.slice(0, 39).padEnd(39)}║`,
-    `║  VENUE:   ${eventVenue.slice(0, 39).padEnd(39)}║`,
-    `║  DATE:    ${eventDate.slice(0, 39).padEnd(39)}║`,
-    `║  TIME:    ${eventTime.slice(0, 39).padEnd(39)}║`,
-    '╠══════════════════════════════════════════════════╣',
-    ...holderLines,
-    `║  BOOKING: ${bookingRef.slice(0, 39).padEnd(39)}║`,
-    `║  CONF AT: ${confirmedAt.slice(0, 39).padEnd(39)}║`,
-    '╠══════════════════════════════════════════════════╣',
-    '║  SEATS:                                          ║',
-    ...seats.map(s => `║    Row ${s.row}, Seat ${s.number} [${s.tier}] — ₹${((s.price_cents||0)/100).toFixed(2)}`.padEnd(50) + '║'),
-    '╠══════════════════════════════════════════════════╣',
-    `║  TOTAL:   ₹${((totalCents)/100).toFixed(2).padEnd(38)}║`,
-    '╠══════════════════════════════════════════════════╣',
-    '║  Present this ticket at the gate for entry.      ║',
-    '║  Valid for one-time use only.                    ║',
-    '╚══════════════════════════════════════════════════╝',
-  ];
-  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `SeatSurge-Ticket-${bookingRef}.txt`;
-  a.click();
-  URL.revokeObjectURL(url);
+  // Outer ticket card border
+  doc.setFillColor(255, 255, 255);
+  doc.setDrawColor(21, 19, 15);
+  doc.setLineWidth(1.5);
+  doc.roundedRect(margin, 40, cardW, 440 + seats.length * 28, 10, 10, 'FD');
+
+  // Dark header banner
+  doc.setFillColor(21, 19, 15);
+  doc.roundedRect(margin, 40, cardW, 105, 10, 10, 'F');
+  doc.rect(margin, 125, cardW, 20, 'F'); // square bottom corners of header
+
+  // Brand & title in header
+  doc.setTextColor(200, 150, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.text('SEATSURGE  |  DIGITAL ENTRY PASS', margin + 22, 66);
+
+  doc.setTextColor(244, 239, 230);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(17);
+  const titleLines = doc.splitTextToSize(eventName || 'SeatSurge Event', cardW - 44);
+  doc.text(titleLines, margin + 22, 90);
+
+  doc.setTextColor(163, 156, 145);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.text(`${eventVenue}  •  ${eventDate}  •  ${eventTime}`, margin + 22, 130);
+
+  // Embed QR code from canvas
+  const qrCanvas = document.getElementById('seatsurge-qr-canvas');
+  if (qrCanvas) {
+    const qrDataUrl = qrCanvas.toDataURL('image/png');
+    doc.setFillColor(250, 250, 248);
+    doc.setDrawColor(216, 206, 191);
+    doc.roundedRect(margin + 22, 165, 140, 165, 6, 6, 'FD');
+    doc.addImage(qrDataUrl, 'PNG', margin + 32, 175, 120, 120);
+    doc.setTextColor(112, 106, 97);
+    doc.setFontSize(8);
+    doc.text('Scan at gate for entry', margin + 92, 308, { align: 'center' });
+    doc.setTextColor(232, 71, 43);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.text(bookingRef, margin + 92, 321, { align: 'center' });
+  }
+
+  // Right column: Holder & Booking Details
+  const infoX = margin + 185;
+  let infoY = 178;
+
+  const addInfoRow = (label, value) => {
+    doc.setTextColor(112, 106, 97);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.text(label.toUpperCase(), infoX, infoY);
+    doc.setTextColor(21, 19, 15);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.text(String(value), infoX, infoY + 14);
+    infoY += 36;
+  };
+
+  if (buyerName) addInfoRow('Pass Holder', buyerName);
+  if (buyerEmail) addInfoRow('Email', buyerEmail);
+  addInfoRow('Booking Reference', bookingRef);
+  addInfoRow('Confirmed On', confirmedAt);
+
+  // Seats Section
+  let y = Math.max(355, infoY + 15);
+  doc.setDrawColor(216, 206, 191);
+  doc.line(margin + 22, y - 12, margin + cardW - 22, y - 12);
+
+  doc.setTextColor(112, 106, 97);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.text('RESERVED SEATS', margin + 22, y + 4);
+  y += 22;
+
+  seats.forEach((s) => {
+    doc.setFillColor(244, 239, 230);
+    doc.roundedRect(margin + 22, y - 13, cardW - 44, 22, 4, 4, 'F');
+    doc.setTextColor(21, 19, 15);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text(`Row ${s.row}, Seat ${s.number}  (${s.tier})`, margin + 32, y + 2);
+
+    doc.setTextColor(232, 71, 43);
+    doc.text(`INR ${((s.price_cents || 0) / 100).toFixed(2)}`, margin + cardW - 32, y + 2, { align: 'right' });
+    y += 26;
+  });
+
+  // Total Paid
+  y += 6;
+  doc.setDrawColor(216, 206, 191);
+  doc.line(margin + 22, y - 10, margin + cardW - 22, y - 10);
+  doc.setTextColor(21, 19, 15);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.text('TOTAL PAID', margin + 22, y + 8);
+  doc.setTextColor(232, 71, 43);
+  doc.setFontSize(14);
+  doc.text(`INR ${((totalCents || 0) / 100).toFixed(2)}`, margin + cardW - 22, y + 8, { align: 'right' });
+
+  // Footer note
+  y += 34;
+  doc.setTextColor(112, 106, 97);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.text('Valid for one-time entry only. Non-transferable. Present this PDF at the venue gate.', margin + 22, y);
+
+  doc.save(`SeatSurge-Ticket-${bookingRef}.pdf`);
 }
 
 // ─── Confirmation View ────────────────────────────────────────────────────────
