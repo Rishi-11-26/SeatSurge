@@ -71,6 +71,8 @@ export default function CheckoutPage({ onNavigate }) {
   const [simFailure,      setSimFailure]      = useState(false);
   const [simPending,      setSimPending]      = useState(false);
   const [holdSeconds,     setHoldSeconds]     = useState(null);
+  const [buyerName,       setBuyerName]       = useState(() => localStorage.getItem('seatsurge_buyer_name') || '');
+  const [buyerEmail,      setBuyerEmail]      = useState(() => localStorage.getItem('seatsurge_buyer_email') || '');
 
   // Idempotency key — created once per hold, stable across retries
   const idempKeyRef = useRef(null);
@@ -215,6 +217,8 @@ export default function CheckoutPage({ onNavigate }) {
         paymentResult={paymentResult}
         seats={confirmedSeats.length > 0 ? confirmedSeats : seats}
         totalCents={confirmedTotal > 0 ? confirmedTotal : totalCents}
+        buyerName={buyerName.trim()}
+        buyerEmail={buyerEmail.trim()}
         onNavigate={onNavigate}
       />
     );
@@ -425,6 +429,16 @@ export default function CheckoutPage({ onNavigate }) {
             setSimPending={setSimPending}
             holdExpired={hold.isExpired || holdSeconds === 0}
             totalCents={totalCents}
+            buyerName={buyerName}
+            setBuyerName={(val) => {
+              setBuyerName(val);
+              localStorage.setItem('seatsurge_buyer_name', val);
+            }}
+            buyerEmail={buyerEmail}
+            setBuyerEmail={(val) => {
+              setBuyerEmail(val);
+              localStorage.setItem('seatsurge_buyer_email', val);
+            }}
             onPay={handlePay}
             onRetry={handleRetry}
           />
@@ -526,6 +540,8 @@ function PaymentPanel({
   simFailure, setSimFailure,
   simPending, setSimPending,
   holdExpired, totalCents,
+  buyerName, setBuyerName,
+  buyerEmail, setBuyerEmail,
   onPay, onRetry,
 }) {
   const canPay = !holdExpired
@@ -545,6 +561,29 @@ function PaymentPanel({
       </div>
 
       <div className="p-4 space-y-4">
+
+        {/* Ticket Holder Details (Optional) */}
+        <div className="space-y-2">
+          <div className="text-[10px] font-mono text-[#706A61] uppercase tracking-widest">
+            Ticket Holder Details (Optional)
+          </div>
+          <input
+            type="text"
+            placeholder="Your Name (shown on QR pass)"
+            value={buyerName}
+            onChange={(e) => setBuyerName(e.target.value)}
+            disabled={isSubmitting || paymentStatus === PAYMENT_STATUS.PROCESSING}
+            className="w-full px-3 py-2 bg-[#F4EFE6] border border-[#D8CEBF] rounded text-xs text-[#15130F] placeholder-[#706A61] focus:outline-none focus:border-[#15130F]"
+          />
+          <input
+            type="email"
+            placeholder="Email address for your e-ticket"
+            value={buyerEmail}
+            onChange={(e) => setBuyerEmail(e.target.value)}
+            disabled={isSubmitting || paymentStatus === PAYMENT_STATUS.PROCESSING}
+            className="w-full px-3 py-2 bg-[#F4EFE6] border border-[#D8CEBF] rounded text-xs text-[#15130F] placeholder-[#706A61] focus:outline-none focus:border-[#15130F]"
+          />
+        </div>
 
         {/* Payment method */}
         <div className="space-y-1.5">
@@ -725,18 +764,23 @@ function QRCodeCanvas({ data, size = 160 }) {
 }
 
 // ─── Ticket Download ──────────────────────────────────────────────────────────
-function downloadTicket({ bookingRef, seats, totalCents, confirmedAt, eventName, eventVenue, eventDate, eventTime }) {
+function downloadTicket({ bookingRef, seats, totalCents, confirmedAt, eventName, eventVenue, eventDate, eventTime, buyerName, buyerEmail }) {
+  const holderLines = [];
+  if (buyerName) holderLines.push(`║  NAME:    ${buyerName.slice(0, 39).padEnd(39)}║`);
+  if (buyerEmail) holderLines.push(`║  EMAIL:   ${buyerEmail.slice(0, 39).padEnd(39)}║`);
+
   const lines = [
     '╔══════════════════════════════════════════════════╗',
     '║           SEATSURGE — E-TICKET                   ║',
     '╠══════════════════════════════════════════════════╣',
-    `║  EVENT:   ${eventName.padEnd(39)}║`,
-    `║  VENUE:   ${eventVenue.padEnd(39)}║`,
-    `║  DATE:    ${eventDate.padEnd(39)}║`,
-    `║  TIME:    ${eventTime.padEnd(39)}║`,
+    `║  EVENT:   ${eventName.slice(0, 39).padEnd(39)}║`,
+    `║  VENUE:   ${eventVenue.slice(0, 39).padEnd(39)}║`,
+    `║  DATE:    ${eventDate.slice(0, 39).padEnd(39)}║`,
+    `║  TIME:    ${eventTime.slice(0, 39).padEnd(39)}║`,
     '╠══════════════════════════════════════════════════╣',
-    `║  BOOKING: ${bookingRef.padEnd(39)}║`,
-    `║  CONF AT: ${confirmedAt.padEnd(39)}║`,
+    ...holderLines,
+    `║  BOOKING: ${bookingRef.slice(0, 39).padEnd(39)}║`,
+    `║  CONF AT: ${confirmedAt.slice(0, 39).padEnd(39)}║`,
     '╠══════════════════════════════════════════════════╣',
     '║  SEATS:                                          ║',
     ...seats.map(s => `║    Row ${s.row}, Seat ${s.number} [${s.tier}] — ₹${((s.price_cents||0)/100).toFixed(2)}`.padEnd(50) + '║'),
@@ -757,13 +801,13 @@ function downloadTicket({ bookingRef, seats, totalCents, confirmedAt, eventName,
 }
 
 // ─── Confirmation View ────────────────────────────────────────────────────────
-function ConfirmationView({ paymentResult, seats, totalCents, onNavigate }) {
+function ConfirmationView({ paymentResult, seats, totalCents, buyerName, buyerEmail, onNavigate }) {
   const bookingRef  = paymentResult?.booking_id || ('SS-' + Date.now().toString(36).toUpperCase());
   const confirmedAt = paymentResult?.confirmed_at
     ? new Date(paymentResult.confirmed_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
     : new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
-  const qrData = `SEATSURGE|${bookingRef}|${EVENT_NAME}|${EVENT_DATE}|${seats.map(s=>`${s.row}${s.number}`).join(',')}`;
+  const qrData = `SEATSURGE|${bookingRef}|${buyerName || 'GUEST'}|${EVENT_NAME}|${EVENT_DATE}|${seats.map(s=>`${s.row}${s.number}`).join(',')}`;
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8 space-y-5">
@@ -830,6 +874,12 @@ function ConfirmationView({ paymentResult, seats, totalCents, onNavigate }) {
             </div>
 
             <div className="text-[10px] font-mono text-[#706A61] space-y-0.5">
+              {buyerName && (
+                <div>Pass Holder: <span className="text-[#15130F] font-semibold">{buyerName}</span></div>
+              )}
+              {buyerEmail && (
+                <div>Email: <span className="text-[#15130F]">{buyerEmail}</span></div>
+              )}
               <div>Confirmed: {confirmedAt}</div>
               <div>Ref: <span className="text-[#15130F] font-semibold">{bookingRef}</span></div>
             </div>
@@ -849,7 +899,7 @@ function ConfirmationView({ paymentResult, seats, totalCents, onNavigate }) {
       {/* ── Action buttons ── */}
       <div className="flex flex-col sm:flex-row gap-3">
         <button
-          onClick={() => downloadTicket({ bookingRef, seats, totalCents, confirmedAt, eventName: EVENT_NAME, eventVenue: EVENT_VENUE, eventDate: EVENT_DATE, eventTime: EVENT_TIME })}
+          onClick={() => downloadTicket({ bookingRef, seats, totalCents, confirmedAt, eventName: EVENT_NAME, eventVenue: EVENT_VENUE, eventDate: EVENT_DATE, eventTime: EVENT_TIME, buyerName, buyerEmail })}
           className="flex-1 flex items-center justify-center gap-2 px-5 py-3 bg-[#E8472B] hover:bg-[#C23A20]
                      text-white rounded-lg text-sm font-semibold transition-colors"
         >
